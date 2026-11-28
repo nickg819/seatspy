@@ -316,8 +316,8 @@ img { display: block; max-width: 100%; height: auto; }
 .detail-switch { display: flex; gap: 8px; margin: 0 0 20px; padding: 0; border: 0; }
 .detail-full, .verdicts:has([value="full"]:checked) .detail-simple { display: none; }
 .verdicts:has([value="full"]:checked) .detail-full { display: block; }
-.field.go strong { color: var(--go); }
-.field.stop strong { color: var(--stop); }
+.field.go strong { color: var(--navy); }
+.field.stop strong { color: var(--navy); }
 .mark { width: 18px; height: 18px; margin-top: 2px; fill: none; stroke-width: 1.8; }
 .go .mark { stroke: var(--go-mark); }
 .stop .mark { stroke: var(--stop-mark); }
