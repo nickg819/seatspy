@@ -29,22 +29,22 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.png">
   <link rel="apple-touch-icon" href="icon.png">
-  <link rel="stylesheet" href="home.css?v=13">
+  <link rel="preload" href="fonts/source-serif-4-semibold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="home.css?v=14">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
 <nav class="bar">
   <a class="brand" href="./"><img src="logo.svg" alt="SeatSpy" width="140" height="39"></a>
+  <a class="pill pill-dark bar-cta" href="#request">Request beta access</a>
 </nav>
 
-<header class="hero t-stagger">
-  <h1>
-    <span class="t-stagger-line t-stagger-line--1">Learn to Exploit</span>
-    <span class="t-stagger-line t-stagger-line--2">Any Player</span>
-  </h1>
-  <p class="lede t-stagger-line t-stagger-line--3">SeatSpy keeps a read on the people you play poker with. Seat your opponents at the table, tag each player’s type, and see how to exploit them before the next hand. SeatSpy teaches exploitative play: spot the mistakes each type makes, and make them pay for it.</p>
-  <div class="request t-stagger-line t-stagger-line--4" id="request">
+<header class="hero">
+  <div class="hero-text t-stagger">
+    <h1 class="t-stagger-line t-stagger-line--1">Learn to Exploit Any Player</h1>
+    <p class="lede t-stagger-line t-stagger-line--2">Seat your opponents, tag each one with a player type, and see how to exploit them before the next hand. SeatSpy is a study tool for exploitative play at live poker.</p>
+    <div class="request t-stagger-line t-stagger-line--3" id="request">
   <form class="beta" action="https://formspree.io/f/mzeebnqj" method="POST">
     <fieldset class="beta-phone">
       <legend class="sr">Your phone</legend>
@@ -65,46 +65,50 @@
     <p class="beta-install" hidden><a class="pill pill-dark" href="android/">Install SeatSpy for Android</a></p>
     <p class="beta-error" role="alert" hidden>That did not go through. Try again, or email <a href="mailto:support@seatspy.app">support@seatspy.app</a>.</p>
   </form>
+    </div>
+    <p class="note t-stagger-line t-stagger-line--4"><strong>Free beta for iPhone and Android.</strong> How the invite works is in the <a href="#faq">questions below</a>.</p>
+    <div class="actions t-stagger-line t-stagger-line--5">
+      <a class="pill-link t-learn" href="#how">See how it works
+        <span class="t-learn-chevron" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path class="t-learn-arm t-learn-arm-top" d="M6 4L10 8"/>
+          <path class="t-learn-arm t-learn-arm-bot" d="M10 8L6 12"/>
+        </svg></span>
+      </a>
+    </div>
   </div>
-  <p class="note t-stagger-line t-stagger-line--4"><strong>Free beta for iPhone and Android.</strong> iPhone testers get a TestFlight invite, so use the email on your Apple ID. Android testers get a link to install the app.</p>
-  <div class="actions t-stagger-line t-stagger-line--5">
-    <a class="pill-link t-learn" href="#how">See how it works
-      <span class="t-learn-chevron" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-        <path class="t-learn-arm t-learn-arm-top" d="M6 4L10 8"/>
-        <path class="t-learn-arm t-learn-arm-bot" d="M10 8L6 12"/>
-      </svg></span>
-    </a>
-  </div>
+  <figure class="hero-phone t-tilt"><div class="phone t-tilt-card"><img src="screens/howto.webp?v=5" alt="How to Exploit Them for a Big Bet Bully played as a LAG, split into Go after them and Hold back" width="720" height="1561"><div class="t-tilt-glare"></div></div></figure>
 </header>
-
-<section class="showcase" aria-label="SeatSpy screens">
-  <div class="phones">
-    <figure class="deal t-tilt" style="--x:-2"><div class="phone t-tilt-card"><img src="screens/saved.webp?v=4" alt="Players, a list of players with their types and type icons" width="720" height="1561"><div class="t-tilt-glare"></div></div></figure>
-    <figure class="deal t-tilt" style="--x:-1"><div class="phone t-tilt-card"><img src="screens/table-read.webp?v=4" alt="The Sample Table, with plain lines on how to exploit each seated player" width="720" height="1561"><div class="t-tilt-glare"></div></div></figure>
-    <figure class="deal t-tilt deal-main" style="--x:0"><div class="phone t-tilt-card"><img src="screens/howto.webp?v=5" alt="How to Exploit Them for a Big Bet Bully played as a LAG, split into Go after them and Hold back" width="720" height="1561"><div class="t-tilt-glare"></div></div></figure>
-    <figure class="deal t-tilt" style="--x:1"><div class="phone t-tilt-card"><img src="screens/glossary.webp?v=4" alt="The Glossary, with every player type and term" width="720" height="1561"><div class="t-tilt-glare"></div></div></figure>
-    <figure class="deal t-tilt" style="--x:2"><div class="phone t-tilt-card"><img src="screens/quiz.webp?v=4" alt="A Terms quiz card turned over to show a right answer" width="720" height="1561"><div class="t-tilt-glare"></div></div></figure>
-  </div>
-</section>
 
 <section class="how" id="how">
   <h2 class="t-reveal">How it works, out of your paper notebook and into your phone</h2>
   <ol class="steps">
     <li class="step t-reveal">
-      <h3>Set Up Your Table</h3>
-      <p>Tap a seat to add someone from your book, a stranger or one of tonight’s players waiting in the tray. You always sit at the bottom middle, so the table reads the same way every session.</p>
+      <div class="step-text">
+        <h3>Seat Your Opponents</h3>
+        <p>Tap a seat to add someone from your book, a stranger or one of tonight’s players waiting in the tray. You always sit at the bottom middle, so the table reads the same way every session.</p>
+      </div>
+      <img src="screens/step-seat.webp?v=1" alt="The Sample Table with five players seated, and Dana R, Lena P, Gus W and Theo B waiting for a seat" width="720" height="760" loading="lazy">
     </li>
     <li class="step t-reveal">
-      <h3>Tag the Players</h3>
-      <p>Twelve player types, from Calling Station to Maniac. Not sure yet? <b>Help Me Tag</b> asks what you have seen and ranks the likely types. <b>Next Player</b> moves you around the table to the next seat with no type.</p>
+      <div class="step-text">
+        <h3>Tag the Players</h3>
+        <p>Twelve player types, from Calling Station to Maniac. Not sure yet? <b>Help Me Tag</b> asks what you have seen and ranks the likely types. <b>Next Player</b> moves you around the table to the next seat with no type.</p>
+      </div>
+      <img src="screens/step-tag.webp?v=1" alt="Marco T’s panel, with Log a Play, Tag Types and Help Me Tag under his read" width="720" height="760" loading="lazy">
     </li>
     <li class="step t-reveal">
-      <h3>Exploit Their Mistakes</h3>
-      <p><b>How to Exploit Them</b> says when to bluff, when to bet for value and when to back off, for that player in particular. After a hand, <b>Log a Play</b> records a play or a tell, with what it means and which type it points to.</p>
+      <div class="step-text">
+        <h3>Exploit Their Mistakes</h3>
+        <p><b>How to Exploit Them</b> says when to bluff, when to bet for value and when to back off, for that player in particular. After a hand, <b>Log a Play</b> records a play or a tell, with what it means and which type it points to.</p>
+      </div>
+      <img src="screens/step-exploit.webp?v=1" alt="How to Exploit Them for Marco T, a Big Bet Bully played as a LAG, with Go after them and Hold back" width="720" height="760" loading="lazy">
     </li>
     <li class="step t-reveal">
-      <h3>Your Book in Your Pocket</h3>
-      <p>Every read stays with the player. The next time they sit down, you start where the last session left off.</p>
+      <div class="step-text">
+        <h3>Your Book in Your Pocket</h3>
+        <p>Every read stays with the player. The next time they sit down, you start where the last session left off.</p>
+      </div>
+      <img src="screens/step-book.webp?v=1" alt="Players, a list of saved players with their types and type icons" width="720" height="760" loading="lazy">
     </li>
   </ol>
 </section>
@@ -165,51 +169,148 @@
   </article>
 </section>
 
+<section class="types" id="types" aria-labelledby="types-title">
+  <div class="types-head">
+    <h2 class="t-reveal" id="types-title">Twelve player types, an exploit for each</h2>
+    <p class="t-reveal">Tag a player with up to three types, like a Rec who plays as a Calling Station. Each type comes with its own plan for how to exploit it.</p>
+  </div>
+  <div class="types-groups">
+    <div class="types-group">
+      <h3 class="types-label t-reveal">Who they are</h3>
+      <ul class="type-list">
+      <li class="type t-reveal" style="--stroke:#55341c;--edge:#bc957b;--fill:#f9e7dc">
+        <span class="type-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h11v5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V9z"/><path d="M16 10h1.5a2 2 0 0 1 0 4H16"/><path d="M8 4v2M11 4v2M14 4v2"/></svg></span>
+        <h4>OMC</h4>
+        <p>Tight and slow. No river bluffs.</p>
+      </li>
+      <li class="type t-reveal" style="--stroke:#525100;--edge:#c4c642;--fill:#f4f7c0">
+        <span class="type-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke-width="1.4"><g transform="translate(1.6 2) rotate(12 6 10)"><path d="M4.2 1.8h3.6l-.25 7.6a1.55 1.55 0 0 1-3.1 0z"/><path d="M4.35 5.2h3.3"/><path d="M6 11v7.4M3.8 18.5h4.4"/></g><g transform="translate(10.4 2) rotate(-12 6 10)"><path d="M4.2 1.8h3.6l-.25 7.6a1.55 1.55 0 0 1-3.1 0z"/><path d="M4.35 5.2h3.3"/><path d="M6 11v7.4M3.8 18.5h4.4"/></g></g></svg></span>
+        <h4>Rec</h4>
+        <p>Here to have fun. Plays too many hands.</p>
+      </li>
+      <li class="type t-reveal" style="--stroke:#454462;--edge:#a1a1c3;--fill:#ededfb">
+        <span class="type-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M7.4 8.2l3.4 1.5M16.6 8.2l-3.4 1.5"/><path fill="currentColor" d="M8.7 10.6l1.9.8-.3 1a.9.9 0 0 1-1.7-.2zM15.3 10.6l-1.9.8.3 1a.9.9 0 0 0 1.7-.2z"/><path d="M8.3 17a4.3 3.2 0 0 1 7.4 0"/></g></svg></span>
+        <h4>Miserable Reg</h4>
+        <p>Expects to lose. Tilts after a bad beat.</p>
+      </li>
+      <li class="type t-reveal" style="--stroke:#7c111d;--edge:#db6b6b;--fill:#ffe7e5">
+        <span class="type-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 9C4 9 3 6.5 3 4M16.5 9c3.5 0 4.5-2.5 4.5-5"/><path d="M7.5 9h9L15 18c-.3 1.5-1.500 2.500-3 2.500S9.300 19.500 9 18z"/><path d="M7.500 10.500L5 12M16.500 10.500L19 12"/><path d="M10 12.500h.01M14 12.500h.01M10.800 17h.01M13.200 17h.01"/></svg></span>
+        <h4>Big Bet Bully</h4>
+        <p>Bets big to push people off hands.</p>
+      </li>
+      <li class="type t-reveal" style="--stroke:#183d86;--edge:#759ee9;--fill:#e4efff">
+        <span class="type-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke-width="0.8" d="M5.900 3.300C8.500 8 8.700 12 7.300 15.400 12 16.500 15 16 18.100 14.900 15.500 8.500 10.500 4.800 5.900 3.300z"/><path d="M3 18.500c1.500-1.200 3-1.200 4.500 0s3 1.200 4.500 0 3-1.200 4.500 0 3 1.200 4.500 0"/><path d="M3 21.500c1.500-1.200 3-1.200 4.500 0s3 1.200 4.500 0 3-1.200 4.500 0 3 1.200 4.500 0"/></svg></span>
+        <h4>Solid Reg</h4>
+        <p>Plays often, rarely makes a big mistake.</p>
+      </li>
+      <li class="type t-reveal" style="--stroke:#6b2c5f;--edge:#c27bb4;--fill:#f8e6f4">
+        <span class="type-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12.6H9.6Q10.22 12.6 10.22 13.2V16.73A2.94 2.94 0 0 1 7.28 19.67H4.94A2.94 2.94 0 0 1 2 16.73Z"/><path d="M22 12.6H14.4Q13.78 12.6 13.78 13.2V16.73A2.94 2.94 0 0 0 16.72 19.67H19.06A2.94 2.94 0 0 0 22 16.73Z"/><path d="M10.22 13.78H13.78"/><path d="M2.05 12.4L3.85 5.95C4.15 4.95 5.05 4.33 6.1 4.33H7.3"/><path d="M21.95 12.4L20.15 5.95C19.85 4.95 18.95 4.33 17.9 4.33H16.7"/></svg></span>
+        <h4>Thinking Player</h4>
+        <p>Studies the game and adjusts to you.</p>
+      </li>
+      </ul>
+    </div>
+    <div class="types-group">
+      <h3 class="types-label t-reveal">How they play</h3>
+      <ul class="type-list">
+      <li class="type t-reveal" style="--stroke:#354c53;--edge:#91a9b2;--fill:#e8f0f3">
+        <span class="type-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+        <h4>NIT</h4>
+        <p>Plays very few hands. Tighter than a TAG.</p>
+      </li>
+      <li class="type t-reveal" style="--stroke:#6f5400;--edge:#ecbd3a;--fill:#fff0bc">
+        <span class="type-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke-width="1.4"><path d="M3.2 6.2V3.2h17.6v3"/><path d="M7 5.6V21h10V5.6"/><circle cx="12" cy="12" r="2.6"/><path d="M7 17.6a3.4 3.4 0 0 1 3.4 3.4M17 17.6a3.4 3.4 0 0 0-3.4 3.4"/></g></svg></span>
+        <h4>Calling Station</h4>
+        <p>Calls to see cards. Almost never raises.</p>
+      </li>
+      <li class="type t-reveal" style="--stroke:#00587d;--edge:#50b9df;--fill:#ddf7ff">
+        <span class="type-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M14 7l5 5-5 5"/></svg></span>
+        <h4>Straight Forward</h4>
+        <p>Bets when they have it, checks when they do not.</p>
+      </li>
+      <li class="type t-reveal" style="--stroke:#005c58;--edge:#52bfb9;--fill:#dcf9f6">
+        <span class="type-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><text x="12" y="16.2" font-family="system-ui, sans-serif" font-size="11" font-weight="800" letter-spacing="-0.3" text-anchor="middle" fill="currentColor" stroke="none">TAG</text></svg></span>
+        <h4>TAG</h4>
+        <p>Few hands, played hard.</p>
+      </li>
+      <li class="type t-reveal" style="--stroke:#a32700;--edge:#fc6b33;--fill:#ffe8dc">
+        <span class="type-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><text x="12" y="16.2" font-family="system-ui, sans-serif" font-size="11" font-weight="800" letter-spacing="-0.3" text-anchor="middle" fill="currentColor" stroke="none">LAG</text></svg></span>
+        <h4>LAG</h4>
+        <p>Plays a lot of hands, and plays them hard.</p>
+      </li>
+      <li class="type t-reveal" style="--stroke:#512b92;--edge:#a689f1;--fill:#f0eaff">
+        <span class="type-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="15" r="6.5"/><rect x="11.800" y="8.100" width="4.200" height="3" rx="0.6" transform="rotate(45 13.900 9.600)"/><path d="M15.200 8C16.200 4.200 18.800 3.600 19.600 6.400"/><path d="M21 4.500v1.700M21 8.800v1.700M18.600 7.500h1.600M21.800 7.500h1.700M19.300 5.800l1.100 1.100M22.700 5.800l-1.100 1.100M19.300 9.200l1.100-1.100M22.700 9.200l-1.100-1.100"/><path d="M4.800 15a3.700 3.700 0 0 1 3-3.600"/></svg></span>
+        <h4>Maniac</h4>
+        <p>Raises almost anything, any time.</p>
+      </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <section class="learn" aria-labelledby="learn-title">
-  <h2 class="learn-head t-reveal" id="learn-title">Learn from the comfort of your home</h2>
-  <div class="learn-track" role="region" aria-roledescription="carousel" aria-label="What is under Learn and Tools" tabindex="0">
-    <div class="learn-slide" role="group" aria-roledescription="slide" aria-label="1 of 8" data-name="Learn">
-      <div class="phone learn-shot"><img src="screens/learn-home.webp?v=4" alt="Learn, with the Glossary, Meet the Player Types, the Terms quiz, Type Training and Quiz Progress" width="720" height="1561" loading="lazy"></div>
-      <p>Everything for studying sits under <b>Learn</b>, in the tab bar at the bottom.</p>
+  <div class="learn-head">
+    <h2 class="t-reveal" id="learn-title">Learn from the comfort of your home</h2>
+    <p class="t-reveal">Everything for studying sits under <b>Learn</b>, and the calculators sit under <b>Tools</b>, both in the tab bar at the bottom.</p>
+  </div>
+  <div class="learn-controls" hidden>
+    <div class="learn-switch" role="group" aria-label="Tab">
+      <button type="button" data-group="learn" aria-pressed="true">Learn</button>
+      <button type="button" data-group="tools" aria-pressed="false">Tools</button>
     </div>
-    <div class="learn-slide" role="group" aria-roledescription="slide" aria-label="2 of 8" data-name="Glossary">
-      <div class="phone learn-shot"><img src="screens/learn-glossary.webp?v=4" alt="The Glossary, with every player type and term" width="720" height="1561" loading="lazy"></div>
-      <p>The advice is only useful if you know what a float or a 3-bet is. The <b>Glossary</b> covers more than 90 poker terms, and the terms in the advice have a dotted line under them. Tap one to see what it means.</p>
+    <div class="learn-chips" role="tablist" aria-label="Screens"></div>
+  </div>
+  <div class="learn-slides">
+    <div class="learn-slide" id="learn-1" data-group="learn" data-name="Glossary" role="tabpanel" aria-label="Glossary">
+      <div class="learn-copy">
+        <h3>Glossary</h3>
+        <p>The advice is only useful if you know what a float or a 3-bet is. The <b>Glossary</b> covers more than 90 poker terms, and the terms in the advice have a dotted line under them. Tap one to see what it means.</p>
+      </div>
+      <div class="phone learn-shot"><img src="screens/learn-glossary.webp?v=4" alt="The Glossary, with every player type and term" width="720" height="1561"></div>
     </div>
-    <div class="learn-slide" role="group" aria-roledescription="slide" aria-label="3 of 8" data-name="Meet the Player Types">
+    <div class="learn-slide" id="learn-2" data-group="learn" data-name="Meet the Player Types" role="tabpanel" aria-label="Meet the Player Types">
+      <div class="learn-copy">
+        <h3>Meet the Player Types</h3>
+        <p><b>Meet the Player Types</b> is a card for every type, with plain words under the short names, to read before a game.</p>
+      </div>
       <div class="phone learn-shot"><img src="screens/learn-meet-types.webp?v=4" alt="The Calling Station card in Meet the Player Types, with what you see, their usual stats and how to exploit them" width="720" height="1561" loading="lazy"></div>
-      <p><b>Meet the Player Types</b> is a card for every type, with plain words under the short names, to read before a game.</p>
     </div>
-    <div class="learn-slide" role="group" aria-roledescription="slide" aria-label="4 of 8" data-name="Terms Quiz">
+    <div class="learn-slide" id="learn-3" data-group="learn" data-name="Terms Quiz" role="tabpanel" aria-label="Terms Quiz">
+      <div class="learn-copy">
+        <h3>Terms Quiz</h3>
+        <p>The <b>Terms</b> quiz deals ten cards a round. Each answer turns the card over, green when you are right and red when you miss. The questions change as you go: pick the meaning, name the term, true or false, fill the blank from a real line of advice, or type the term yourself.</p>
+      </div>
       <div class="phone learn-shot"><img src="screens/learn-terms-quiz.webp?v=4" alt="A Terms quiz card turned over to show a right answer" width="720" height="1561" loading="lazy"></div>
-      <p>The <b>Terms</b> quiz deals ten cards a round. Each answer turns the card over, green when you are right and red when you miss. The questions change as you go: pick the meaning, name the term, true or false, fill the blank from a real line of advice, or type the term yourself.</p>
     </div>
-    <div class="learn-slide" role="group" aria-roledescription="slide" aria-label="5 of 8" data-name="Type Training">
+    <div class="learn-slide" id="learn-4" data-group="learn" data-name="Type Training" role="tabpanel" aria-label="Type Training">
+      <div class="learn-copy">
+        <h3>Type Training</h3>
+        <p><b>Type Training</b> also deals ten cards, each a player, a hand or a tell, and you name the type. The card turns over to show what gave it away, and the types you miss come back first.</p>
+      </div>
       <div class="phone learn-shot"><img src="screens/learn-types-quiz.webp?v=4" alt="A Type Training card turned over, right, Straight Forward, with what gave it away" width="720" height="1561" loading="lazy"></div>
-      <p><b>Type Training</b> also deals ten cards, each a player, a hand or a tell, and you name the type. The card turns over to show what gave it away, and the types you miss come back first.</p>
     </div>
-    <div class="learn-slide" role="group" aria-roledescription="slide" aria-label="6 of 8" data-name="Quiz Progress">
+    <div class="learn-slide" id="learn-5" data-group="learn" data-name="Quiz Progress" role="tabpanel" aria-label="Quiz Progress">
+      <div class="learn-copy">
+        <h3>Quiz Progress</h3>
+        <p><b>Quiz Progress</b> keeps count of the terms you know, shows which groups you are weakest in and runs a round on just the terms you keep missing.</p>
+      </div>
       <div class="phone learn-shot"><img src="screens/learn-quiz-progress.webp?v=4" alt="Quiz Progress, with 47 of 98 terms known and how far along each group is" width="720" height="1561" loading="lazy"></div>
-      <p><b>Quiz Progress</b> keeps count of the terms you know, shows which groups you are weakest in and runs a round on just the terms you keep missing.</p>
     </div>
-    <div class="learn-slide" role="group" aria-roledescription="slide" aria-label="7 of 8" data-name="Equity Calculators">
+    <div class="learn-slide" id="learn-6" data-group="tools" data-name="Equity Calculators" role="tabpanel" aria-label="Equity Calculators">
+      <div class="learn-copy">
+        <h3>Equity Calculators</h3>
+        <p>Under <b>Tools</b>, the <b>Equity Calculators</b> work out each player’s showdown equity in Hold’em and Pot-Limit Omaha, double-board bomb pots included. Give up to nine players a hand or a range, paint a range on the 13 by 13 grid, and save the ones you use. New to equity? <b>What Is Equity?</b> covers outs and the price of a call in six short pages, then hands you a spot to guess.</p>
+      </div>
       <div class="phone learn-shot"><img src="screens/learn-equity.webp?v=4" alt="The Hold’em calculator with ace-king of spades against tens or better, ace-queen suited or better and ace-king offsuit, at 45.4% to 54.6%" width="720" height="1561" loading="lazy"></div>
-      <p>Under <b>Tools</b>, the <b>Equity Calculators</b> work out each player’s showdown equity in Hold’em and Pot-Limit Omaha, double-board bomb pots included. Give up to nine players a hand or a range, paint a range on the 13 by 13 grid, and save the ones you use. New to equity? <b>What Is Equity?</b> covers outs and the price of a call in six short pages, then hands you a spot to guess.</p>
     </div>
-    <div class="learn-slide" role="group" aria-roledescription="slide" aria-label="8 of 8" data-name="ICM Calculator">
+    <div class="learn-slide" id="learn-7" data-group="tools" data-name="ICM Calculator" role="tabpanel" aria-label="ICM Calculator">
+      <div class="learn-copy">
+        <h3>ICM Calculator</h3>
+        <p>The <b>ICM Calculator</b>, also under <b>Tools</b>, works out a deal at the end of a tournament. Type the payouts and each player’s chips, and it shows what each player gets by ICM or by chip EV.</p>
+      </div>
       <div class="phone learn-shot"><img src="screens/learn-icm.webp?v=4" alt="The ICM Calculator splitting $10,000 among three stacks, $3,949, $3,432 and $2,619" width="720" height="1561" loading="lazy"></div>
-      <p>The <b>ICM Calculator</b>, also under <b>Tools</b>, works out a deal at the end of a tournament. Type the payouts and each player’s chips, and it shows what each player gets by ICM or by chip EV.</p>
     </div>
   </div>
-  <div class="learn-aside">
-    <figure class="learn-stage" aria-hidden="true"><div class="phone"><div class="learn-screen"></div></div></figure>
-    <div class="learn-nav">
-      <button type="button" class="learn-step" data-direction="previous" aria-label="Previous screen"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5L5.5 8l4.5 4.5"/></svg></button>
-      <div class="learn-dots" role="group" aria-label="Choose a screen"></div>
-      <button type="button" class="learn-step" data-direction="next" aria-label="Next screen"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"/></svg></button>
-    </div>
-  </div>
-  <p class="sr learn-status" role="status" aria-live="polite"></p>
 </section>
 
 <section class="room">
@@ -228,8 +329,54 @@
   </figure>
 </section>
 
+<!-- Quotes from testers. Fill in real lines, with each tester's OK to use their name, then remove hidden.
+<section class="quotes" aria-labelledby="quotes-title" hidden>
+  <h2 class="t-reveal" id="quotes-title">From fellow chippers</h2>
+  <ul class="quote-list">
+    <li class="quote t-reveal"><blockquote><p>Their words.</p></blockquote><p class="quote-by">Forum name <span>testing since Oct. 2026</span></p></li>
+    <li class="quote t-reveal"><blockquote><p>Their words.</p></blockquote><p class="quote-by">Forum name <span>testing since Oct. 2026</span></p></li>
+    <li class="quote t-reveal"><blockquote><p>Their words.</p></blockquote><p class="quote-by">Forum name <span>testing since Oct. 2026</span></p></li>
+  </ul>
+</section>
+-->
+
+<section class="faq" id="faq" aria-labelledby="faq-title">
+  <div class="faq-head">
+    <h2 class="t-reveal" id="faq-title">Questions before your first game</h2>
+    <p class="t-reveal">Anything else, email me at <a href="mailto:support@seatspy.app">support@seatspy.app</a>.</p>
+  </div>
+  <div class="faq-list">
+    <details class="t-reveal">
+      <summary>Is it free?</summary>
+      <p>Yes. The beta is free on iPhone and Android.</p>
+    </details>
+    <details class="t-reveal">
+      <summary>Why do you need the email on my Apple ID?</summary>
+      <p>iPhone testers get SeatSpy through TestFlight, Apple’s app for beta testing. Apple sends the invite to the email on your Apple ID, so another address will not reach you. Android testers get a link to install the app instead.</p>
+    </details>
+    <details class="t-reveal">
+      <summary>Does it work with no signal?</summary>
+      <p>Yes. The whole book lives on your phone, so SeatSpy works in a back room with no signal at all.</p>
+    </details>
+    <details class="t-reveal">
+      <summary>Where is my book kept, and who can see it?</summary>
+      <p>On your phone, in SeatSpy’s own storage. There is no account and no server that holds your book, so I cannot see what you record. It only leaves your phone in your phone’s own backup or when you send it yourself. The <a href="privacy/">Privacy Policy</a> has the details.</p>
+    </details>
+    <details class="t-reveal">
+      <summary>Can I use it at the table?</summary>
+      <p>It is built for before a game and between hands, and Incognito Mode keeps the types hidden until you press and hold. Card rooms set their own rules on phones at the table, so check with yours.</p>
+    </details>
+    <details class="t-reveal">
+      <summary>When is it coming to the App Store?</summary>
+      <p>SeatSpy is in beta now, on TestFlight for iPhone and by a direct install link for Android. The App Store is next, and there is no date yet.</p>
+    </details>
+  </div>
+</section>
+
 <section class="closing">
-  <h2 class="t-reveal">Try it for FREE at your next game</h2>
+  <p class="closing-label t-reveal">Get SeatSpy</p>
+  <h2 class="t-reveal">Seat your opponents before your next game</h2>
+  <p class="closing-line t-reveal">Free beta for iPhone and Android.</p>
   <form class="beta t-reveal" action="https://formspree.io/f/mzeebnqj" method="POST">
     <fieldset class="beta-phone">
       <legend class="sr">Your phone</legend>
@@ -254,10 +401,11 @@
 
 <footer class="foot">
   <span>© 2026 SeatSpy</span>
+  <a href="mailto:support@seatspy.app">support@seatspy.app</a>
   <a href="privacy/">Privacy Policy</a>
   <a href="terms/">Terms of Use</a>
 </footer>
 
-<script src="home.js?v=8"></script>
+<script src="home.js?v=9"></script>
 </body>
 </html>
