@@ -5,6 +5,7 @@ on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch: # GitHub skips the pull request run while a branch conflicts with main; this starts one by hand
 
 permissions:
   contents: read
