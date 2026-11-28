@@ -30,7 +30,7 @@
   <link rel="icon" href="favicon.png">
   <link rel="apple-touch-icon" href="icon.png">
   <link rel="preload" href="fonts/source-serif-4-semibold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="home.css?v=14">
+  <link rel="stylesheet" href="home.css?v=15">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -40,6 +40,7 @@
   <a class="pill pill-dark bar-cta" href="#request">Request beta access</a>
 </nav>
 
+<main id="main">
 <header class="hero">
   <div class="hero-text t-stagger">
     <h1 class="t-stagger-line t-stagger-line--1">Learn to Exploit Any Player</h1>
@@ -58,7 +59,7 @@
       <input type="text" name="_gotcha" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="pill pill-dark beta-send" type="submit">Request beta access</button>
     </div>
-    <p class="beta-done" hidden>
+    <p class="beta-done" role="status" tabindex="-1" hidden>
       <span class="t-success-check" data-state="out" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M14 24l7 7 13-14" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       <span class="beta-thanks">Thanks. I will send a TestFlight invite to that email.</span>
     </p>
@@ -390,7 +391,7 @@
       <input type="text" name="_gotcha" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="pill pill-dark beta-send" type="submit">Request beta access</button>
     </div>
-    <p class="beta-done" hidden>
+    <p class="beta-done" role="status" tabindex="-1" hidden>
       <span class="t-success-check" data-state="out" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M14 24l7 7 13-14" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       <span class="beta-thanks">Thanks. I will send a TestFlight invite to that email.</span>
     </p>
@@ -399,6 +400,8 @@
   </form>
 </section>
 
+</main>
+
 <footer class="foot">
   <span>© 2026 SeatSpy</span>
   <a href="mailto:support@seatspy.app">support@seatspy.app</a>
@@ -406,6 +409,7 @@
   <a href="terms/">Terms of Use</a>
 </footer>
 
-<script src="home.js?v=9"></script>
+<script src="home.js?v=10"></script>
+<script>if(!window.seatspyShown)document.documentElement.classList.remove('js');</script>
 </body>
 </html>

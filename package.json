@@ -1,0 +1,14 @@
+{
+  "name": "seatspy-site",
+  "private": true,
+  "description": "Tests for seatspy.app. The site itself is the static files in docs and needs no build.",
+  "scripts": {
+    "test": "playwright test",
+    "test:live": "playwright test --config playwright.live.config.js",
+    "serve": "node tests/serve.js"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "@playwright/test": "1.63.0"
+  }
+}

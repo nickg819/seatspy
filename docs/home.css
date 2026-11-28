@@ -137,6 +137,7 @@ img { display: block; max-width: 100%; height: auto; }
   display: flex; align-items: center; justify-content: center; gap: 10px;
   min-height: 62px; color: var(--navy); font-size: 18px; font-weight: 600;
 }
+.beta-done:focus { outline: none; }
 .beta-fields[hidden], .beta-done[hidden], .beta-error[hidden], .beta-phone[hidden], .beta-install[hidden] { display: none; }
 .beta-install { display: flex; justify-content: center; margin-top: 12px; }
 .beta-error { margin-top: 12px; color: var(--text); font-size: 15px; }
