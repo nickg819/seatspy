@@ -4,20 +4,7 @@
   <meta charset="utf-8">
   <!-- Google Analytics 4 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-1ZNGTPF459"></script>
-  <script>
-  // GA4. ?ref=<name> on a shared link becomes the session source (medium "ref") and the ref_source user property.
-  window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());
-  (function(){
-  var p=new URLSearchParams(location.search),ref=(p.get('ref')||'').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,40),cfg={};
-  if(ref&&!p.get('utm_source')){cfg.campaign_source=ref;cfg.campaign_medium='ref';gtag('set','user_properties',{ref_source:ref});}
-  gtag('config','G-1ZNGTPF459',cfg);
-  if(ref){gtag('event','referral_visit',{ref:ref});}
-  document.addEventListener('click',function(e){
-  var a=e.target.closest&&e.target.closest('a[href^="mailto:"]');
-  if(a){gtag('event','contact_click',{method:'email',page_path:location.pathname});}
-  });
-  })();
-  </script>
+  <script src="analytics.js?v=1"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SeatSpy Poker: Learn to Exploit Any Player at the Table</title>
   <meta name="description" content="SeatSpy Poker is an app for iPhone and Android that keeps a read on every poker player you face, and tells you how to exploit them.">
@@ -181,32 +168,32 @@
     <div class="types-group">
       <h3 class="types-label t-reveal">Who they are</h3>
       <ul class="type-list">
-      <li class="type t-reveal" style="--stroke:#55341c;--edge:#bc957b;--fill:#f9e7dc">
+      <li class="type t-reveal" data-type="omc" style="--stroke:#55341c;--edge:#bc957b;--fill:#f9e7dc">
         <span class="type-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h11v5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V9z"/><path d="M16 10h1.5a2 2 0 0 1 0 4H16"/><path d="M8 4v2M11 4v2M14 4v2"/></svg></span>
         <h4>OMC</h4>
         <p>Tight and slow. No river bluffs.</p>
       </li>
-      <li class="type t-reveal" style="--stroke:#525100;--edge:#c4c642;--fill:#f4f7c0">
+      <li class="type t-reveal" data-type="rec" style="--stroke:#525100;--edge:#c4c642;--fill:#f4f7c0">
         <span class="type-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke-width="1.4"><g transform="translate(1.6 2) rotate(12 6 10)"><path d="M4.2 1.8h3.6l-.25 7.6a1.55 1.55 0 0 1-3.1 0z"/><path d="M4.35 5.2h3.3"/><path d="M6 11v7.4M3.8 18.5h4.4"/></g><g transform="translate(10.4 2) rotate(-12 6 10)"><path d="M4.2 1.8h3.6l-.25 7.6a1.55 1.55 0 0 1-3.1 0z"/><path d="M4.35 5.2h3.3"/><path d="M6 11v7.4M3.8 18.5h4.4"/></g></g></svg></span>
         <h4>Rec</h4>
         <p>Here to have fun. Plays too many hands.</p>
       </li>
-      <li class="type t-reveal" style="--stroke:#454462;--edge:#a1a1c3;--fill:#ededfb">
+      <li class="type t-reveal" data-type="negative" style="--stroke:#454462;--edge:#a1a1c3;--fill:#ededfb">
         <span class="type-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M7.4 8.2l3.4 1.5M16.6 8.2l-3.4 1.5"/><path fill="currentColor" d="M8.7 10.6l1.9.8-.3 1a.9.9 0 0 1-1.7-.2zM15.3 10.6l-1.9.8.3 1a.9.9 0 0 0 1.7-.2z"/><path d="M8.3 17a4.3 3.2 0 0 1 7.4 0"/></g></svg></span>
         <h4>Miserable Reg</h4>
         <p>Expects to lose. Tilts after a bad beat.</p>
       </li>
-      <li class="type t-reveal" style="--stroke:#7c111d;--edge:#db6b6b;--fill:#ffe7e5">
+      <li class="type t-reveal" data-type="bully" style="--stroke:#7c111d;--edge:#db6b6b;--fill:#ffe7e5">
         <span class="type-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 9C4 9 3 6.5 3 4M16.5 9c3.5 0 4.5-2.5 4.5-5"/><path d="M7.5 9h9L15 18c-.3 1.5-1.500 2.500-3 2.500S9.300 19.500 9 18z"/><path d="M7.500 10.500L5 12M16.500 10.500L19 12"/><path d="M10 12.500h.01M14 12.500h.01M10.800 17h.01M13.200 17h.01"/></svg></span>
         <h4>Big Bet Bully</h4>
         <p>Bets big to push people off hands.</p>
       </li>
-      <li class="type t-reveal" style="--stroke:#183d86;--edge:#759ee9;--fill:#e4efff">
+      <li class="type t-reveal" data-type="solid" style="--stroke:#183d86;--edge:#759ee9;--fill:#e4efff">
         <span class="type-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" stroke-width="0.8" d="M5.900 3.300C8.500 8 8.700 12 7.300 15.400 12 16.500 15 16 18.100 14.900 15.500 8.500 10.500 4.800 5.900 3.300z"/><path d="M3 18.500c1.500-1.200 3-1.200 4.500 0s3 1.200 4.500 0 3-1.200 4.500 0 3 1.200 4.500 0"/><path d="M3 21.500c1.500-1.200 3-1.200 4.500 0s3 1.200 4.500 0 3-1.200 4.500 0 3 1.200 4.500 0"/></svg></span>
         <h4>Solid Reg</h4>
         <p>Plays often, rarely makes a big mistake.</p>
       </li>
-      <li class="type t-reveal" style="--stroke:#6b2c5f;--edge:#c27bb4;--fill:#f8e6f4">
+      <li class="type t-reveal" data-type="thinking" style="--stroke:#6b2c5f;--edge:#c27bb4;--fill:#f8e6f4">
         <span class="type-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12.6H9.6Q10.22 12.6 10.22 13.2V16.73A2.94 2.94 0 0 1 7.28 19.67H4.94A2.94 2.94 0 0 1 2 16.73Z"/><path d="M22 12.6H14.4Q13.78 12.6 13.78 13.2V16.73A2.94 2.94 0 0 0 16.72 19.67H19.06A2.94 2.94 0 0 0 22 16.73Z"/><path d="M10.22 13.78H13.78"/><path d="M2.05 12.4L3.85 5.95C4.15 4.95 5.05 4.33 6.1 4.33H7.3"/><path d="M21.95 12.4L20.15 5.95C19.85 4.95 18.95 4.33 17.9 4.33H16.7"/></svg></span>
         <h4>Thinking Player</h4>
         <p>Studies the game and adjusts to you.</p>
@@ -216,32 +203,32 @@
     <div class="types-group">
       <h3 class="types-label t-reveal">How they play</h3>
       <ul class="type-list">
-      <li class="type t-reveal" style="--stroke:#354c53;--edge:#91a9b2;--fill:#e8f0f3">
+      <li class="type t-reveal" data-type="nit" style="--stroke:#354c53;--edge:#91a9b2;--fill:#e8f0f3">
         <span class="type-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
         <h4>NIT</h4>
         <p>Plays very few hands. Tighter than a TAG.</p>
       </li>
-      <li class="type t-reveal" style="--stroke:#6f5400;--edge:#ecbd3a;--fill:#fff0bc">
+      <li class="type t-reveal" data-type="station" style="--stroke:#6f5400;--edge:#ecbd3a;--fill:#fff0bc">
         <span class="type-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke-width="1.4"><path d="M3.2 6.2V3.2h17.6v3"/><path d="M7 5.6V21h10V5.6"/><circle cx="12" cy="12" r="2.6"/><path d="M7 17.6a3.4 3.4 0 0 1 3.4 3.4M17 17.6a3.4 3.4 0 0 0-3.4 3.4"/></g></svg></span>
         <h4>Calling Station</h4>
         <p>Calls to see cards. Almost never raises.</p>
       </li>
-      <li class="type t-reveal" style="--stroke:#00587d;--edge:#50b9df;--fill:#ddf7ff">
+      <li class="type t-reveal" data-type="straight" style="--stroke:#00587d;--edge:#50b9df;--fill:#ddf7ff">
         <span class="type-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M14 7l5 5-5 5"/></svg></span>
         <h4>Straight Forward</h4>
         <p>Bets when they have it, checks when they do not.</p>
       </li>
-      <li class="type t-reveal" style="--stroke:#005c58;--edge:#52bfb9;--fill:#dcf9f6">
+      <li class="type t-reveal" data-type="tag" style="--stroke:#005c58;--edge:#52bfb9;--fill:#dcf9f6">
         <span class="type-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><text x="12" y="16.2" font-family="system-ui, sans-serif" font-size="11" font-weight="800" letter-spacing="-0.3" text-anchor="middle" fill="currentColor" stroke="none">TAG</text></svg></span>
         <h4>TAG</h4>
         <p>Few hands, played hard.</p>
       </li>
-      <li class="type t-reveal" style="--stroke:#a32700;--edge:#fc6b33;--fill:#ffe8dc">
+      <li class="type t-reveal" data-type="lag" style="--stroke:#a32700;--edge:#fc6b33;--fill:#ffe8dc">
         <span class="type-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><text x="12" y="16.2" font-family="system-ui, sans-serif" font-size="11" font-weight="800" letter-spacing="-0.3" text-anchor="middle" fill="currentColor" stroke="none">LAG</text></svg></span>
         <h4>LAG</h4>
         <p>Plays a lot of hands, and plays them hard.</p>
       </li>
-      <li class="type t-reveal" style="--stroke:#512b92;--edge:#a689f1;--fill:#f0eaff">
+      <li class="type t-reveal" data-type="maniac" style="--stroke:#512b92;--edge:#a689f1;--fill:#f0eaff">
         <span class="type-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="15" r="6.5"/><rect x="11.800" y="8.100" width="4.200" height="3" rx="0.6" transform="rotate(45 13.900 9.600)"/><path d="M15.200 8C16.200 4.200 18.800 3.600 19.600 6.400"/><path d="M21 4.500v1.700M21 8.800v1.700M18.600 7.500h1.600M21.800 7.500h1.700M19.300 5.800l1.100 1.100M22.700 5.800l-1.100 1.100M19.300 9.200l1.100-1.100M22.700 9.200l-1.100-1.100"/><path d="M4.800 15a3.700 3.700 0 0 1 3-3.600"/></svg></span>
         <h4>Maniac</h4>
         <p>Raises almost anything, any time.</p>
@@ -327,8 +314,8 @@
     <div class="peek" role="group" aria-label="A table in incognito mode">
       <img class="table-fallback" src="screens/table-top.webp?v=4" alt="A table of nine players, each seat showing the player's types" width="900" height="824" draggable="false">
     </div>
-    <figcaption>Press and hold the table. Drag a player to a new seat, or press Enter on a player and then on a seat.</figcaption>
     <p class="sr" aria-live="polite"></p>
+    <figcaption>Press and hold the table. Drag a player to a new seat, or press Enter on a player and then on a seat.</figcaption>
   </figure>
 </section>
 
@@ -412,7 +399,7 @@
   <a href="terms/">Terms of Use</a>
 </footer>
 
-<script src="home.js?v=11"></script>
+<script src="home.js?v=12"></script>
 <script>if(!window.seatspyShown)document.documentElement.classList.remove('js');</script>
 </body>
 </html>
