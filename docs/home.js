@@ -4,19 +4,6 @@ requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add('is-s
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
-// phone row: center the main screen, and snap only once the screens sit still
-const row = document.querySelector('.showcase');
-const center = (smooth) => {
-  if (row.scrollWidth <= row.clientWidth) return;
-  const mid = row.querySelector('.deal-main');
-  row.scrollTo({ left: mid.offsetLeft + mid.offsetWidth / 2 - row.clientWidth / 2, behavior: smooth ? 'smooth' : 'auto' });
-};
-let touched = false;
-['pointerdown', 'touchstart', 'wheel'].forEach((t) => row.addEventListener(t, () => { touched = true; }, { passive: true }));
-const settle = (ms) => setTimeout(() => { if (!touched) center(false); row.classList.add('snap'); }, ms);
-center(false);
-settle(reduce.matches ? 0 : 1600);
-
 // pointer tilt, mouse only
 const fine = matchMedia('(hover: hover) and (pointer: fine)');
 const MAX = 10;
@@ -304,166 +291,55 @@ document.querySelectorAll('.beta').forEach((form) => {
   });
 });
 
-// tap a screen to swap it into the middle
-const rowEl = document.querySelector('.phones');
-rowEl.querySelectorAll('.deal').forEach((fig) => {
-  const label = fig.querySelector('img').alt.split(',')[0];
-  fig.setAttribute('role', 'button');
-  fig.setAttribute('aria-label', `Show ${label} in the middle`);
-  fig.tabIndex = 0;
-  const go = () => {
-    const mid = rowEl.querySelector('.deal-main');
-    if (fig === mid) return;
-    rowEl.classList.add('dealt');
-    const figs = [...rowEl.children];
-    const first = new Map(figs.map((f) => [f, f.getBoundingClientRect()]));
-    const marker = document.createComment('');
-    rowEl.replaceChild(marker, fig);
-    rowEl.replaceChild(fig, mid);
-    rowEl.replaceChild(mid, marker);
-    const x = fig.style.getPropertyValue('--x');
-    fig.style.setProperty('--x', mid.style.getPropertyValue('--x'));
-    mid.style.setProperty('--x', x);
-    mid.classList.remove('deal-main');
-    fig.classList.add('deal-main');
-    mid.setAttribute('aria-pressed', 'false');
-    fig.setAttribute('aria-pressed', 'true');
-    row.classList.remove('snap');
-    touched = false;
-    center(!reduce.matches);
-    settle(reduce.matches ? 0 : 650);
-    if (reduce.matches) return;
-    figs.forEach((f) => {
-      const a = first.get(f);
-      const b = f.getBoundingClientRect();
-      const dx = a.left - b.left;
-      const dy = a.top - b.top;
-      const s = a.width / b.width;
-      if (!dx && !dy && s === 1) return;
-      f.animate(
-        [{ transformOrigin: 'top left', transform: `translate(${dx}px, ${dy}px) scale(${s})` }, { transformOrigin: 'top left', transform: 'none' }],
-        { duration: f === fig || f === mid ? 550 : 300, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
-      );
-    });
-  };
-  fig.addEventListener('click', go);
-  fig.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
-});
-rowEl.querySelector('.deal-main').setAttribute('aria-pressed', 'true');
-rowEl.querySelectorAll('.deal:not(.deal-main)').forEach((f) => f.setAttribute('aria-pressed', 'false'));
-
-// learn: on a wide screen the stage deals each line's screen as the line crosses the middle of
-// the window; on a phone the screens swipe, with dots and buttons under them
+// learn: a Learn | Tools switch and a chip for each screen, with one phone. Without script every
+// screen shows in a list.
 {
   const learn = document.querySelector('.learn');
-  const track = learn.querySelector('.learn-track');
-  const slides = [...track.querySelectorAll('.learn-slide')];
-  const screen = learn.querySelector('.learn-screen');
-  const dots = learn.querySelector('.learn-dots');
-  const prev = learn.querySelector('[data-direction="previous"]');
-  const next = learn.querySelector('[data-direction="next"]');
-  const status = learn.querySelector('.learn-status');
-  const wide = matchMedia('(min-width: 761px)');
-  const motion = () => (reduce.matches ? 'auto' : 'smooth');
+  const controls = learn.querySelector('.learn-controls');
+  const chips = learn.querySelector('.learn-chips');
+  const switches = [...learn.querySelectorAll('.learn-switch button')];
+  const slides = [...learn.querySelectorAll('.learn-slide')];
+  controls.hidden = false;
+  learn.classList.add('is-tabbed');
 
-  // the stage's copies are decorative; each line keeps its own image and alt text
-  const shots = slides.map((slide, i) => {
-    const img = document.createElement('img');
-    img.src = slide.querySelector('img').getAttribute('src');
-    img.alt = '';
-    img.decoding = 'async';
-    if (i) img.loading = 'lazy';
-    screen.append(img);
-    return img;
-  });
-  const marks = slides.map((slide, i) => {
-    const dot = document.createElement('button');
-    dot.type = 'button';
-    dot.className = 'learn-dot';
-    dot.setAttribute('aria-label', `Show ${slide.dataset.name}`);
-    dot.addEventListener('click', () => goTo(i));
-    dots.append(dot);
-    return dot;
+  const buttons = slides.map((slide) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'learn-chip';
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-controls', slide.id);
+    b.dataset.group = slide.dataset.group;
+    b.textContent = slide.dataset.name;
+    chips.append(b);
+    return b;
   });
 
-  let current = -1;
-  let settled = 0;
-  let pending = null; // the screen a click is scrolling to, so scroll tracking waits until it lands
-
-  const showScreen = (i) => {
-    if (i === current) return;
-    current = i;
-    slides.forEach((s, k) => s.classList.toggle('is-on', k === i));
-    marks.forEach((m, k) => m.setAttribute('aria-current', String(k === i)));
-    shots.forEach((img, k) => {
-      img.classList.toggle('is-on', k === i);
-      img.classList.toggle('is-past', k < i);
+  const show = (i, focus) => {
+    const group = slides[i].dataset.group;
+    switches.forEach((s) => s.setAttribute('aria-pressed', String(s.dataset.group === group)));
+    buttons.forEach((b, k) => {
+      b.hidden = b.dataset.group !== group;
+      b.setAttribute('aria-selected', String(k === i));
+      b.tabIndex = k === i ? 0 : -1;
     });
-    const focused = document.activeElement;
-    prev.disabled = i === 0;
-    next.disabled = i === slides.length - 1;
-    if (focused === prev && prev.disabled) next.focus();
-    if (focused === next && next.disabled) prev.focus();
+    slides.forEach((s, k) => s.classList.toggle('is-on', k === i));
+    if (focus) buttons[i].focus();
   };
 
-  // how far a slide sits from the middle of the row, or of the window on a wide screen
-  const fromMiddle = (slide) => {
-    const r = slide.getBoundingClientRect();
-    if (wide.matches) return r.top + r.height / 2 - innerHeight / 2;
-    const t = track.getBoundingClientRect();
-    return r.left + r.width / 2 - (t.left + t.width / 2);
-  };
-  const nearest = () => {
-    const gaps = slides.map((s) => Math.abs(fromMiddle(s)));
-    return gaps.indexOf(Math.min(...gaps));
-  };
-
-  const goTo = (i) => {
-    i = Math.max(0, Math.min(slides.length - 1, i));
-    const d = fromMiddle(slides[i]);
-    showScreen(i);
-    if (Math.abs(d) < 2) return;
-    pending = i;
-    if (wide.matches) scrollBy({ top: d, behavior: motion() });
-    else track.scrollBy({ left: d, behavior: motion() });
-  };
-  prev.addEventListener('click', () => goTo(current - 1));
-  next.addEventListener('click', () => goTo(current + 1));
-  slides.forEach((slide, i) => slide.addEventListener('click', () => { if (wide.matches) goTo(i); }));
-
-  // wide: the line crossing the middle of the window takes the stage
-  const middle = new IntersectionObserver((entries) => {
-    if (!wide.matches || pending !== null) return;
-    for (const e of entries) if (e.isIntersecting) showScreen(slides.indexOf(e.target));
-  }, { rootMargin: '-50% 0px -50% 0px' });
-  slides.forEach((s) => middle.observe(s));
-
-  // phone: the dots follow the swipe each frame, and the new screen is announced once it settles
-  let frame = 0;
-  track.addEventListener('scroll', () => {
-    if (wide.matches || pending !== null || frame) return;
-    frame = requestAnimationFrame(() => { frame = 0; showScreen(nearest()); });
-  }, { passive: true });
-  const onScrollEnd = (target, done) => {
-    if ('onscrollend' in window) { target.addEventListener('scrollend', done); return; }
-    let t = 0;
-    target.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(done, 120); }, { passive: true });
-  };
-  onScrollEnd(track, () => {
-    if (wide.matches) return;
-    pending = null;
-    const i = nearest();
-    showScreen(i);
-    if (i !== settled) {
-      settled = i;
-      status.textContent = `Screen ${i + 1} of ${slides.length}, ${slides[i].dataset.name}`;
-    }
+  buttons.forEach((b, i) => {
+    b.addEventListener('click', () => show(i));
+    b.addEventListener('keydown', (e) => {
+      const visible = buttons.filter((x) => !x.hidden);
+      const at = visible.indexOf(b);
+      let to = null;
+      if (e.key === 'ArrowRight') to = visible[(at + 1) % visible.length];
+      if (e.key === 'ArrowLeft') to = visible[(at - 1 + visible.length) % visible.length];
+      if (to) { e.preventDefault(); show(buttons.indexOf(to), true); }
+    });
   });
-  onScrollEnd(window, () => { if (wide.matches) pending = null; });
-  wide.addEventListener('change', () => {
-    pending = null;
-    if (!wide.matches && current > 0) track.scrollBy({ left: fromMiddle(slides[current]) });
-  });
+  switches.forEach((s) => s.addEventListener('click', () => {
+    show(slides.findIndex((slide) => slide.dataset.group === s.dataset.group));
+  }));
 
-  showScreen(0);
+  show(0);
 }
