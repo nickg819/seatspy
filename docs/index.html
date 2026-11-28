@@ -30,10 +30,12 @@
   <link rel="icon" href="favicon.png">
   <link rel="apple-touch-icon" href="icon.png">
   <link rel="preload" href="fonts/source-serif-4-semibold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="home.css?v=15">
+  <link rel="stylesheet" href="tokens.css?v=1">
+  <link rel="stylesheet" href="home.css?v=16">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to the page</a>
 
 <nav class="bar">
   <a class="brand" href="./"><img src="logo.svg" alt="SeatSpy" width="140" height="39"></a>
@@ -59,6 +61,7 @@
       <input type="text" name="_gotcha" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="pill pill-dark beta-send" type="submit">Request beta access</button>
     </div>
+    <p class="beta-hint"><strong>Free beta.</strong> <span class="beta-hint-text">Apple sends the TestFlight invite to the email on your Apple ID, so use that one.</span> More in the <a href="#faq">questions below</a>.</p>
     <p class="beta-done" role="status" tabindex="-1" hidden>
       <span class="t-success-check" data-state="out" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M14 24l7 7 13-14" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       <span class="beta-thanks">Thanks. I will send a TestFlight invite to that email.</span>
@@ -67,8 +70,7 @@
     <p class="beta-error" role="alert" hidden>That did not go through. Try again, or email <a href="mailto:support@seatspy.app">support@seatspy.app</a>.</p>
   </form>
     </div>
-    <p class="note t-stagger-line t-stagger-line--4"><strong>Free beta for iPhone and Android.</strong> How the invite works is in the <a href="#faq">questions below</a>.</p>
-    <div class="actions t-stagger-line t-stagger-line--5">
+    <div class="actions t-stagger-line t-stagger-line--4">
       <a class="pill-link t-learn" href="#how">See how it works
         <span class="t-learn-chevron" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
           <path class="t-learn-arm t-learn-arm-top" d="M6 4L10 8"/>
@@ -81,7 +83,7 @@
 </header>
 
 <section class="how" id="how">
-  <h2 class="t-reveal">How it works, out of your paper notebook and into your phone</h2>
+  <h2 class="t-reveal">Out of your notebook, into your phone</h2>
   <ol class="steps">
     <li class="step t-reveal">
       <div class="step-text">
@@ -251,7 +253,7 @@
 
 <section class="learn" aria-labelledby="learn-title">
   <div class="learn-head">
-    <h2 class="t-reveal" id="learn-title">Learn from the comfort of your home</h2>
+    <h2 class="t-reveal" id="learn-title">Study between games</h2>
     <p class="t-reveal">Everything for studying sits under <b>Learn</b>, and the calculators sit under <b>Tools</b>, both in the tab bar at the bottom.</p>
   </div>
   <div class="learn-controls" hidden>
@@ -391,6 +393,7 @@
       <input type="text" name="_gotcha" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="pill pill-dark beta-send" type="submit">Request beta access</button>
     </div>
+    <p class="beta-hint"><span class="beta-hint-text">Apple sends the TestFlight invite to the email on your Apple ID, so use that one.</span></p>
     <p class="beta-done" role="status" tabindex="-1" hidden>
       <span class="t-success-check" data-state="out" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M14 24l7 7 13-14" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       <span class="beta-thanks">Thanks. I will send a TestFlight invite to that email.</span>
@@ -409,7 +412,7 @@
   <a href="terms/">Terms of Use</a>
 </footer>
 
-<script src="home.js?v=10"></script>
+<script src="home.js?v=11"></script>
 <script>if(!window.seatspyShown)document.documentElement.classList.remove('js');</script>
 </body>
 </html>
