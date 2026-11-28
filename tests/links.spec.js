@@ -45,6 +45,6 @@ test('an address with no page shows Page Not Found and a way home', async ({ pag
   const res = await page.goto('/no-such-page');
   expect(res.status()).toBe(404);
   await expect(page.getByRole('heading', { name: 'Page Not Found' })).toBeVisible();
-  await page.getByRole('link', { name: 'seatspy.app' }).click();
+  await page.getByRole('link', { name: 'seatspy.app', exact: true }).click();
   await expect(page).toHaveURL('/');
 });

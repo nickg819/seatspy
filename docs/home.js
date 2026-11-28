@@ -22,17 +22,51 @@ const revealFailed = part('reveal', () => {
     });
   }, { rootMargin: '0px 0px -12% 0px' });
   document.querySelectorAll('.t-reveal').forEach((el) => reveal.observe(el));
+  // Tab can stop on a control that has only just come into view. Show its section at once, and
+  // any section the control sits inside.
+  document.addEventListener('focusin', (e) => {
+    for (let el = e.target.closest('.t-reveal'); el; el = el.parentElement.closest('.t-reveal')) {
+      el.classList.add('is-shown');
+      reveal.unobserve(el);
+    }
+  });
 });
 
 // The page hides its text until this script shows it. index.html looks for this flag right after
 // the script, and shows everything when it is missing.
 window.seatspyShown = !heroFailed && !revealFailed;
 
+// top bar: an edge once the page scrolls, and no button while a request form is on screen
+part('bar', () => {
+  const bar = document.querySelector('.bar');
+  const edge = () => bar.classList.toggle('is-scrolled', scrollY > 8);
+  addEventListener('scroll', edge, { passive: true });
+  edge();
+  const seen = new Set();
+  const forms = new IntersectionObserver((entries) => {
+    entries.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
+    bar.classList.toggle('has-form', seen.size > 0);
+  }, { rootMargin: '-72px 0px 0px 0px' });
+  document.querySelectorAll('.beta').forEach((form) => forms.observe(form));
+});
+
+// how it works: on a phone the four steps are one row to swipe, so the row takes keyboard focus there
+part('steps', () => {
+  const steps = document.querySelector('.steps');
+  const narrow = matchMedia('(max-width: 760px)');
+  const set = () => {
+    if (narrow.matches) { steps.tabIndex = 0; steps.setAttribute('aria-label', 'How it works, four steps'); }
+    else { steps.removeAttribute('tabindex'); steps.removeAttribute('aria-label'); }
+  };
+  narrow.addEventListener('change', set);
+  set();
+});
+
 // beta request form
 part('beta form', () => {
   const PHONES = {
-    iPhone: { email: 'Email on your Apple ID', thanks: 'Thanks. I will send a TestFlight invite to that email.' },
-    Android: { email: 'Email', thanks: 'Thanks. You can install SeatSpy now.' },
+    iPhone: { email: 'Email on your Apple ID', thanks: 'Thanks. I will send a TestFlight invite to that email.', hint: 'Apple sends the TestFlight invite to the email on your Apple ID, so use that one.' },
+    Android: { email: 'Email', thanks: 'Thanks. You can install SeatSpy now.', hint: 'Any email works. You get the install link as soon as you ask.' },
   };
   document.querySelectorAll('.beta').forEach((form) => {
     const email = form.querySelector('.beta-input');
@@ -41,6 +75,7 @@ part('beta form', () => {
       email.placeholder = phone.email;
       form.querySelector('.beta-label').textContent = phone.email;
       form.querySelector('.beta-thanks').textContent = phone.thanks;
+      form.querySelector('.beta-hint-text').textContent = phone.hint;
     }));
     const fields = form.querySelector('.beta-fields');
     const send = form.querySelector('.beta-send');
@@ -59,6 +94,7 @@ part('beta form', () => {
         if (window.gtag) gtag('event', 'beta_request', { phone: picked ? picked.value : '', form_location: form.closest('#request') ? 'hero' : 'footer' });
         fields.hidden = true;
         form.querySelector('.beta-phone').hidden = true;
+        form.querySelector('.beta-hint').hidden = true;
         form.querySelector('.beta-install').hidden = new FormData(form).get('phone') !== 'Android';
         done.hidden = false;
         done.querySelector('.t-success-check').setAttribute('data-state', 'in');
@@ -123,6 +159,14 @@ part('learn', () => {
   }));
 
   show(0);
+
+  // fetch the other screens as the section comes near, so a chip never opens on an empty frame
+  const near = new IntersectionObserver((entries) => {
+    if (!entries.some((e) => e.isIntersecting)) return;
+    near.disconnect();
+    learn.querySelectorAll('img[loading="lazy"]').forEach((img) => { img.loading = 'eager'; });
+  }, { rootMargin: '600px 0px' });
+  near.observe(learn);
 });
 
 // pointer tilt, mouse only
@@ -170,9 +214,10 @@ part('table', () => {
     stranger: '<g stroke="none"><path fill="#5cb85c" d="M12 2.2C16.2 2.2 18.4 4.9 18.4 8.2C18.4 11.6 14.6 15.2 12 15.2C9.4 15.2 5.6 11.6 5.6 8.2C5.6 4.9 7.8 2.2 12 2.2Z"/><path fill="#5cb85c" d="M3.5 22C3.5 18.8 5.6 16.8 8.6 16.2L12 18.4L15.4 16.2C18.4 16.8 20.5 18.8 20.5 22Z"/><path fill="#111111" d="M7.6 8.6C8.2 7.6 9.9 7.7 10.6 8.9C10.9 9.5 10.5 10.3 9.6 10.2C8.6 10.1 7.6 9.4 7.6 8.6Z"/><path fill="#111111" d="M16.4 8.6C15.8 7.6 14.1 7.7 13.4 8.9C13.1 9.5 13.5 10.3 14.4 10.2C15.4 10.1 16.4 9.4 16.4 8.6Z"/></g>',
     user: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-4 3.7-6 7-6s6.2 2 7 6"/>',
     back: '<path d="M15 5l-7 7 7 7"/>',
+    eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>',
+    eyeOff: '<path d="M10.7 5.1A10.3 10.3 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-2.3 3.2M6.3 6.5A16.8 16.8 0 0 0 2 12s3.6 7 10 7a10 10 0 0 0 5.2-1.5"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/>',
   };
   const NAMES = { rec: 'Rec', lag: 'LAG', tag: 'TAG', maniac: 'Maniac', station: 'Calling Station', bully: 'Big Bet Bully', negative: 'Miserable Reg', solid: 'Solid Reg' };
-  const MARKS = { fish: { stroke: '#9b3c00', fill: '#ffead7' }, whale: { stroke: '#1e6b3c', fill: '#e3f6e9' } };
   const svg = (g, cls = '') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${g}</svg>`;
 
   // table: seats and players
@@ -194,7 +239,7 @@ part('table', () => {
   const live = document.querySelector('.peek-wrap [aria-live]');
   const table = document.createElement('div');
   table.className = 'table';
-  table.innerHTML = `<div class="table-head">${svg(GLYPHS.back)}<p class="table-date">Nov. 4, 2026</p><p class="table-count">9 players seated</p></div><div class="felt"></div>`;
+  table.innerHTML = `<div class="table-head">${svg(GLYPHS.back, 'table-back')}<span class="table-eye">${svg(GLYPHS.eyeOff, 'eye-shut')}${svg(GLYPHS.eye, 'eye-open')}</span><p class="table-date">Sample Table</p><p class="table-count">9 players seated</p></div><div class="felt"></div>`;
   peek.replaceChildren(table);
   peek.setAttribute('aria-label', 'A table in incognito mode. Choose a player, then choose another seat to swap them.');
 
@@ -210,7 +255,7 @@ part('table', () => {
       const stranger = !p.types.length;
       const icons = stranger ? svg(GLYPHS.stranger) : p.types.map((t) => svg(GLYPHS[t])).join('');
       const hidden = stranger ? icons : '<span class="face-dot"></span>';
-      const mark = p.mark ? `<span class="badge" style="--fill:${MARKS[p.mark].fill};--stroke:${MARKS[p.mark].stroke}">${svg(GLYPHS[p.mark])}</span>` : '';
+      const mark = p.mark ? `<span class="badge">${svg(GLYPHS[p.mark])}</span>` : '';
       b.className = 'seat' + (stranger ? ' seat-stranger' : '');
       b.innerHTML = `<span class="seat-lift"><span class="ring"><span class="face face-hidden${stranger ? ' face-one' : ''}">${hidden}</span><span class="face face-shown${stranger ? ' face-one' : ''}">${icons}</span>${mark}</span></span><span class="seat-name">${p.name}</span>`;
       p.label = `${p.name}, ${stranger ? 'no types yet' : p.types.map((t) => NAMES[t]).join(' and ')}${p.mark ? ', ' + p.mark : ''}`;
