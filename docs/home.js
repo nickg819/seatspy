@@ -288,6 +288,9 @@ document.querySelectorAll('.beta').forEach((form) => {
     try {
       const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
       if (!res.ok) throw new Error(res.status);
+      // GA4 key event: only which phone and which form, never the email address.
+      const picked = form.querySelector('input[name="phone"]:checked');
+      if (window.gtag) gtag('event', 'beta_request', { phone: picked ? picked.value : '', form_location: form.closest('#request') ? 'hero' : 'footer' });
       fields.hidden = true;
       form.querySelector('.beta-phone').hidden = true;
       form.querySelector('.beta-install').hidden = new FormData(form).get('phone') !== 'Android';
