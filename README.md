@@ -5,8 +5,8 @@ A phone app for live poker that keeps a read on every player at your table and s
 <p>
   <img src="docs/screens/table-read.webp" width="165" alt="The table in Simple Mode, with a plain line on how to play each seated player">
   <img src="docs/screens/howto.webp" width="165" alt="How to Exploit Them for one player, split into Go after them and Hold back">
-  <img src="docs/screens/saved.webp" width="165" alt="Saved Players, a list of players with their type icons">
-  <img src="docs/screens/glossary.webp" width="165" alt="The Glossary, with every player type and term">
+  <img src="docs/screens/saved.webp" width="165" alt="Players, a list of saved players with their types and type icons">
+  <img src="docs/screens/learn-glossary.webp" width="165" alt="The Glossary, with every player type and term">
 </p>
 
 ## Why I Built It
@@ -17,7 +17,7 @@ SeatSpy ties every read to a plan. You spot the type, then go after the mistakes
 
 ## How a Session Works
 
-Tap a seat to add someone from your book, a stranger or one of tonight’s players waiting in the tray. Tag each player with a type, like Calling Station, NIT or Maniac, or let Quiz Me ask what you’ve seen and rank the likely types. Each player’s panel then says when to bluff them, when to bet for value and when to back off.
+Tap a seat to add someone from your book, a stranger or one of tonight’s players waiting in the tray. Tag each player with a type, like Calling Station, NIT or Maniac, or let Help Me Tag ask what you’ve seen and rank the likely types. Each player’s panel then says when to bluff them, when to bet for value and when to back off.
 
 Reads stay with the player. The next time they sit down, you start where the last session left off.
 
@@ -25,7 +25,7 @@ Reads stay with the player. The next time they sit down, you start where the las
 
 - Each player can hold up to three of the twelve types.
 - Simple Mode shows three plain lines per type, and Full Detail adds stats, bet sizing and preflop play.
-- Log What They Did records a play or a tell and the type it points to.
+- Log a Play records a play or a tell, with what it means and the type it points to.
 - Incognito Mode shows tagged seats as dots, so nobody next to you can read your screen.
 - Learn has a poker glossary, a card for every type and quizzes on both.
 - Equity Calculators work out showdown equity in Hold’em and Pot-Limit Omaha, double-board bomb pots included. Give up to nine players a hand or a range, paint ranges on a 13 by 13 grid and save the ones you use.
@@ -42,7 +42,9 @@ Request beta access at [seatspy.app](https://seatspy.app/). iPhone testers get a
 
 ## About This Repo
 
-This repo is the project page, and the `docs` folder is the site at [seatspy.app](https://seatspy.app/), with the Privacy Policy and Terms of Use. The source code is private, and I’m not taking contributions. If something breaks, use Report a Bug in the app’s Settings.
+This repo is the project page, and the `docs` folder is the site at [seatspy.app](https://seatspy.app/), with the Privacy Policy and Terms of Use. The source code is private, and I’m not taking contributions.
+
+The site has tests. `npm install`, then `npm test` runs them against the `docs` folder, and `npm run test:live` checks the live site. A GitHub Action runs the first set on every pull request and the second once a day. If something breaks, use Report a Bug in the app’s Settings.
 
 ## License
 

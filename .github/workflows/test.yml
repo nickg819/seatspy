@@ -19,6 +19,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the version test compares the branch with main
       - uses: actions/setup-node@v4
         with:
           node-version: 22
