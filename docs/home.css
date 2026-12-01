@@ -437,13 +437,13 @@ img { display: block; max-width: 100%; height: auto; }
 .seat.is-lifted .seat-lift { transform: scale(1.08); }
 .seat-lift { position: absolute; inset: 0; transition: transform 200ms var(--ease-smooth-out); }
 
-/* quotes from testers */
+/* quotes from testers: centered, no boxes, a name under each */
 .quotes { max-width: 1080px; margin: 0 auto; padding: 0 24px 104px; }
-.quote-list { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.quote { background: var(--panel); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
-.quote blockquote { margin: 0; color: var(--navy); font-family: var(--serif); font-style: italic; font-size: 21px; line-height: 1.4; }
+.quotes h2 { text-align: center; }
+.quote-list { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; }
+.quote { display: flex; flex-direction: column; gap: 16px; text-align: center; }
+.quote blockquote { margin: 0; color: var(--navy); font-family: var(--serif); font-style: italic; font-size: 19px; line-height: 1.45; }
 .quote-by { color: var(--navy); font-size: 14px; font-weight: 700; }
-.quote-by span { display: block; color: var(--muted); font-weight: 600; }
 
 /* questions */
 .faq {
