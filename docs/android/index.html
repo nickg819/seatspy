@@ -31,17 +31,32 @@
 <script>
 // forwards to the newest Android build named in latest.json. The file stays on colossalhippo.com,
 // where the app's LATEST_URL (mobile/src/lib/testflight.ts) reads it, so the two move together.
+// `apk` is the GitHub Release copy, which never expires, and comes first. `link` is the EAS build
+// page, which EAS deletes 14 days after the build, and is the fallback (Nick, Dec. 19, 2026).
+const RELEASES = 'https://github.com/nickg819/seatspy/releases/download/';
+const status = document.getElementById('status');
+
+function showDownload(apk, version) {
+  const name = 'Download SeatSpy' + (typeof version === 'string' ? ' ' + version : '');
+  const button = Object.assign(document.createElement('a'), { href: apk, textContent: name });
+  status.replaceChildren('The download starts on its own. When it finishes, open the file to install SeatSpy. Your book carries over. If nothing downloads, tap ', button, '.');
+}
+
 fetch('https://colossalhippo.com/seatspy/latest.json?t=' + Date.now(), { cache: 'no-store' })
   .then((res) => res.json())
   .then((latest) => {
-    const link = latest.android && latest.android.link;
-    if (!link || !link.startsWith('https://expo.dev/')) throw new Error('no link');
-    gtag('event', 'android_install_open', { transport_type: 'beacon' });
+    const android = latest.android || {};
+    const apk = typeof android.apk === 'string' && android.apk.startsWith(RELEASES) ? android.apk : null;
+    const eas = typeof android.link === 'string' && android.link.startsWith('https://expo.dev/') ? android.link : null;
+    const link = apk || eas;
+    if (!link) throw new Error('no link');
+    gtag('event', 'android_install_open', { transport_type: 'beacon', install_source: apk ? 'github' : 'eas' });
+    if (apk) showDownload(apk, android.version);
     setTimeout(() => location.replace(link), 300);
   })
   .catch(() => {
     gtag('event', 'android_install_error');
-    document.getElementById('status').innerHTML =
+    status.innerHTML =
       'The install page did not load. Email <a href="mailto:support@seatspy.app">support@seatspy.app</a> and I will send the link.';
   });
 </script>
