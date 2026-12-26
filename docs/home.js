@@ -199,7 +199,7 @@ part('tilt', () => {
 
 // the table demo
 part('table', () => {
-  // table: the type icons and names are read from the twelve player types above, so the page
+  // table: the type icons and names are read from the thirteen player types above, so the page
   // holds one copy of each. These are the glyphs that grid does not have.
   const GLYPHS = {
     fish: '<g stroke-width="1.3"><ellipse cx="10.5" cy="12.5" rx="7.5" ry="5.5"/><path d="M18 12.5L21.5 8c.8 2.5.8 6 0 9z"/><path d="M7.8 7.6C8.8 5 11.8 4 13.8 5l-1.6 2.6"/><path d="M10 14c1.5-1.2 3-1.2 3.8-.6-.3 1.6-1.8 2.5-3.2 2.4z"/><path d="M9 17.8c.5 1.5 1.8 2.3 3.2 2.2-.2-1.2-.8-2-1.7-2.4"/><path d="M4.4 14.3c.8.6 1.6.6 2.2.1"/></g><circle cx="6.8" cy="11" r="1.2" fill="currentColor" stroke="none"/>',

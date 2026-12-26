@@ -23,7 +23,7 @@ Reads stay with the player. The next time they sit down, you start where the las
 
 ## What Else Is in It
 
-- Each player can hold up to three of the twelve types.
+- Each player can hold up to three of the thirteen types.
 - Simple Mode shows three plain lines per type, and Full Detail adds stats, bet sizing and preflop play.
 - Log a Play records a play or a tell, with what it means and the type it points to.
 - Incognito Mode shows tagged seats as dots, so nobody next to you can read your screen.
