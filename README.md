@@ -17,13 +17,13 @@ SeatSpy ties every read to a plan. You spot the type, then go after the mistakes
 
 ## How a Session Works
 
-Tap a seat to add someone from your book, a stranger or one of tonight’s players waiting in the tray. Tag each player with a type, like Calling Station, NIT or Maniac, or let Help Me Tag ask what you’ve seen and rank the likely types. Each player’s panel then says when to bluff them, when to bet for value and when to back off.
+Tap a seat to add someone from your book, a stranger or one of tonight’s players waiting in the tray. Tag each player with a type, like Rec, NIT or Maniac, or let Help Me Tag ask what you’ve seen and rank the likely types. Each player’s panel then says when to bluff them, when to bet for value and when to back off.
 
 Reads stay with the player. The next time they sit down, you start where the last session left off.
 
 ## What Else Is in It
 
-- Each player can hold up to three of the thirteen types.
+- Each player can hold up to three of the eleven types.
 - Simple Mode shows three plain lines per type, and Full Detail adds stats, bet sizing and preflop play.
 - Log a Play records a play or a tell, with what it means and the type it points to.
 - Incognito Mode shows tagged seats as dots, so nobody next to you can read your screen.

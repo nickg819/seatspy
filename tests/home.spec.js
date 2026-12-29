@@ -102,7 +102,7 @@ test.describe('Player type icons', () => {
   const drawing = (icon) => icon.evaluate((svg) => [...svg.querySelectorAll('path, circle, rect, ellipse, text')]
     .map((el) => (el.getAttribute('d') || el.textContent || el.outerHTML).replace(/-?\d*\.?\d+/g, (n) => String(Number(n)))).join('|'));
 
-  test('a seat at the table wears the same icons as the thirteen player types', async ({ page }) => {
+  test('a seat at the table wears the same icons as the eleven player types', async ({ page }) => {
     await page.goto('/');
     const grid = (name) => page.locator('.type', { has: page.getByRole('heading', { name, exact: true }) }).locator('svg');
     const seat = page.getByRole('button', { name: 'Marco T, Big Bet Bully and LAG' }).locator('.face-shown svg');
@@ -110,11 +110,11 @@ test.describe('Player type icons', () => {
     expect(await drawing(seat.nth(1))).toBe(await drawing(grid('LAG')));
   });
 
-  test('the grid shows all thirteen types, six for who they are and seven for how they play', async ({ page }) => {
+  test('the grid shows all eleven types, four for who they are and seven for how they play', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('.types-group').nth(0).getByRole('heading', { level: 4 }))
-      .toHaveText(['OMC', 'Rec', 'Miserable Reg', 'Big Bet Bully', 'Solid Reg', 'Thinking Player']);
+      .toHaveText(['OMC', 'Rec', 'Miserable Reg', 'Big Bet Bully']);
     await expect(page.locator('.types-group').nth(1).getByRole('heading', { level: 4 }))
-      .toHaveText(['NIT', 'Calling Station', 'Straight Forward', 'TAG', 'LAG', 'Loose Caller', 'Maniac']);
+      .toHaveText(['NIT', 'Aggressive NIT', 'TAG', 'LAG', 'Loose Caller', 'Maniac', 'Any Two']);
   });
 });

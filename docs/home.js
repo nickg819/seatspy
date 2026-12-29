@@ -199,7 +199,7 @@ part('tilt', () => {
 
 // the table demo
 part('table', () => {
-  // table: the type icons and names are read from the thirteen player types above, so the page
+  // table: the type icons and names are read from the eleven player types above, so the page
   // holds one copy of each. These are the glyphs that grid does not have.
   const GLYPHS = {
     fish: '<g stroke-width="1.3"><ellipse cx="10.5" cy="12.5" rx="7.5" ry="5.5"/><path d="M18 12.5L21.5 8c.8 2.5.8 6 0 9z"/><path d="M7.8 7.6C8.8 5 11.8 4 13.8 5l-1.6 2.6"/><path d="M10 14c1.5-1.2 3-1.2 3.8-.6-.3 1.6-1.8 2.5-3.2 2.4z"/><path d="M9 17.8c.5 1.5 1.8 2.3 3.2 2.2-.2-1.2-.8-2-1.7-2.4"/><path d="M4.4 14.3c.8.6 1.6.6 2.2.1"/></g><circle cx="6.8" cy="11" r="1.2" fill="currentColor" stroke="none"/>',
@@ -222,11 +222,11 @@ part('table', () => {
     { name: 'Omar F', types: [] },
     { name: 'Priya K', types: ['rec', 'lag'], mark: 'whale' },
     { name: 'Bea L', types: ['rec', 'maniac'], mark: 'whale' },
-    { name: 'Dana R', types: ['rec', 'station'], mark: 'fish' },
+    { name: 'Dana R', types: ['rec'], mark: 'fish' },
     { name: 'Gus W', types: ['negative', 'tag'] },
-    { name: 'Kenji S', types: ['solid', 'lag'] },
+    { name: 'Kenji S', types: ['lag'] },
     null,
-    { name: 'Lena P', types: ['solid', 'tag'] },
+    { name: 'Lena P', types: ['tag'] },
     { name: 'Marco T', types: ['bully', 'lag'] },
   ];
 
@@ -248,11 +248,12 @@ part('table', () => {
       b.innerHTML = `<span class="seat-lift"><span class="ring">${svg(GLYPHS.user, 'you')}</span></span><span class="seat-name">You</span>`;
     } else {
       const stranger = !p.types.length;
+      const one = p.types.length === 1;
       const icons = stranger ? svg(GLYPHS.stranger) : p.types.map((t) => svg(glyphOf(t))).join('');
       const hidden = stranger ? icons : '<span class="face-dot"></span>';
       const mark = p.mark ? `<span class="badge">${svg(GLYPHS[p.mark])}</span>` : '';
       b.className = 'seat' + (stranger ? ' seat-stranger' : '');
-      b.innerHTML = `<span class="seat-lift"><span class="ring"><span class="face face-hidden${stranger ? ' face-one' : ''}">${hidden}</span><span class="face face-shown${stranger ? ' face-one' : ''}">${icons}</span>${mark}</span></span><span class="seat-name">${p.name}</span>`;
+      b.innerHTML = `<span class="seat-lift"><span class="ring"><span class="face face-hidden${stranger ? ' face-one' : ''}">${hidden}</span><span class="face face-shown${stranger || one ? ' face-one' : ''}">${icons}</span>${mark}</span></span><span class="seat-name">${p.name}</span>`;
       p.label = `${p.name}, ${stranger ? 'no types yet' : p.types.map(nameOf).join(' and ')}${p.mark ? ', ' + p.mark : ''}`;
       b.setAttribute('aria-label', p.label);
       b.setAttribute('aria-pressed', 'false');
